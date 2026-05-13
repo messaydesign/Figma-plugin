@@ -1,0 +1,14 @@
+{
+  "name": "Token Engine by Messay Denbel",
+  "id": "1636522600133436262",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  },
+  "capabilities": [],
+  "enableProposedApi": false,
+  "editorType": ["figma"]
+}

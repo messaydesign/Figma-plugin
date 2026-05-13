@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --panel: #252526;
+      --panel-2: #2d2d30;
+      --border: #3c3c3c;
+      --text: #d4d4d4;
+      --muted: #8c8c8c;
+      --accent: #033DFF;
+      --accent-hover: #1c52ff;
+      --input: #1b1b1b;
+      --success-bg: #12351f;
+      --success-text: #9cdcaa;
+      --error-bg: #3a1d1d;
+      --error-text: #f48771;
+      --info-bg: #102f45;
+      --info-text: #9cdcfe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      font-size: 12px;
+    }
+
+    .titlebar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 10px 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      flex: 0 0 auto;
+    }
+
+    .title {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .byline {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .byline {
+      font-size: 10px;
+      color: #6f6f6f;
+    }
+
+    .ready-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #89d185;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ready-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #3fb950;
+      box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.65);
+      animation: pulse 1.5s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.65);
+      }
+      70% {
+        box-shadow: 0 0 0 5px rgba(63, 185, 80, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(63, 185, 80, 0);
+      }
+    }
+
+    .content {
+      padding: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #cccccc;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text);
+      outline: none;
+      font: 12px/1.45 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    input {
+      height: 32px;
+      padding: 7px 9px;
+      border-radius: 4px;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    }
+
+    textarea {
+      height: 330px;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 4px;
+      resize: none;
+      white-space: pre;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    textarea::placeholder {
+      color: #6a9955;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button {
+      height: 34px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    #importBtn {
+      flex: 1;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    #importBtn:hover {
+      background: var(--accent-hover);
+    }
+
+    #clearBtn {
+      width: 76px;
+      background: var(--panel-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    #clearBtn:hover {
+      background: #37373d;
+    }
+
+    #status {
+      display: none;
+      margin-top: 12px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.4;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .status-info {
+      color: var(--info-text);
+    }
+
+    .status-success {
+      color: var(--success-text);
+    }
+
+    .status-error {
+      color: var(--error-text);
+    }
+
+  </style>
+</head>
+<body>
+  <header class="titlebar">
+    <img
+      class="logo"
+      alt=""
+      src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAdZJREFUeAHt2tFNg0Acx/HfCSa+2RFwA5+N0nYCV8AN3MA6gW5gnUS0xlfdoB2hPhd6/o/wgEQptEcF7/dJKhGwqd8WjnAFiIiIiIi2M9KBH+o7WQ5gkXehI/NAyw5ggda49lK8++d6BEuUQiCLhzbiFlkJkAu0wtNBqG9gURtxi2wGyCiNiXx050dyaMCeVuIa1gPkglWKue0X3EbctgJk2vo02IzbaoBckKwRwTIT10bYfQToNFVesc3YKxWHVdvlBPYpiyWaGci7fFy1wxp4RkPpTE2Lv/8UQKOZhTzpSdUOMpZP5FkbHbNyHXCbvKhJ1T5eqOfQ2fVCbfJav/3Pzh8CDADHMQAcxwBwHAPAcQwAxzEAHMcAcBwDwHEMAMcxQHmF3Ikdy+JRbpcu4AC/vCJ5VbEs4myjTEjKLe1IYgyb3n3tC79qowsx/Lo7VsTotdoBiooxDs/0abrpD9aIZTpiKK1G6JidR4HVm/rYtI8JlszUOPVgZpCuVB6vC/Y7DMbKTKNNuxTj764DOhJjq3OAdSYGMIV5yJy/l8rPGidXCbbc9Rys0HPmJKx9RBLiss7wXJ4d7n2Aojox/nWAot9ilAM4wcTwQ32ffaGCiIiIiIiMLxj9uDaV5Rz/AAAAAElFTkSuQmCC"
+    />
+    <div class="title">
+      <div class="title-line">
+        <h1>Token Engine</h1>
+        <span class="ready-badge"><span class="ready-dot"></span>Ready</span>
+      </div>
+      <div class="byline">by Messay Denbel</div>
+    </div>
+  </header>
+
+  <main class="content">
+    <label for="collectionInput">Variable collection</label>
+    <input id="collectionInput" value="Token Engine by Messay Denbel" />
+
+    <textarea id="jsonInput" spellcheck="false" placeholder='{
+  "color": {
+    "brand": {
+      "$value": "#18A0FB",
+      "$type": "color"
+    }
+  },
+  "spacing": {
+    "md": {
+      "$value": "8 * 2",
+      "$type": "dimension"
+    }
+  }
+}'></textarea>
+
+    <div class="toolbar">
+      <button id="importBtn">Sync Tokens</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+
+    <div id="status"></div>
+  </main>
+
+  <script>
+    const jsonInput = document.getElementById('jsonInput');
+    const collectionInput = document.getElementById('collectionInput');
+    const status = document.getElementById('status');
+
+    function setStatus(message, tone) {
+      status.style.display = 'block';
+      status.className = tone === 'error' ? 'status-error' : tone === 'success' ? 'status-success' : 'status-info';
+      status.textContent = message;
+    }
+
+    document.getElementById('importBtn').onclick = () => {
+      setStatus('Syncing tokens...', 'info');
+      parent.postMessage({
+        pluginMessage: {
+          type: 'import-json',
+          json: jsonInput.value,
+          collectionName: collectionInput.value
+        }
+      }, '*');
+    };
+
+    document.getElementById('clearBtn').onclick = () => {
+      jsonInput.value = '';
+      setStatus('Editor cleared.', 'info');
+    };
+
+    window.onmessage = (event) => {
+      const message = event.data.pluginMessage;
+      if (!message || message.type !== 'status') return;
+      setStatus(message.message, message.isError ? 'error' : 'success');
+    };
+  </script>
+</body>
+</html>
